@@ -1,0 +1,421 @@
+
+/* ==========================================
+   BEHAR LMS
+   P15.00.02 — Instructor Sidebar
+========================================== */
+
+.instructor-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  color: #ffffff;
+  font-family: "Outfit", sans-serif;
+}
+
+.instructor-sidebar *,
+.instructor-sidebar *::before,
+.instructor-sidebar *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   01 — BRAND
+========================================== */
+
+.instructor-sidebar__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 90px;
+  padding: 20px 18px;
+}
+
+.instructor-sidebar__brand-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.instructor-sidebar__brand-symbol {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #f0f5ee;
+  color: #173f2c;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.08em;
+}
+
+.instructor-sidebar__brand-symbol span {
+  color: #8eb99a;
+}
+
+.instructor-sidebar__brand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.instructor-sidebar__brand-info strong {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.instructor-sidebar__brand-info small {
+  color: #a9c6b1;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.instructor-sidebar__collapse-button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 29px;
+  height: 29px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 8px;
+  background: transparent;
+  color: #c5d8ca;
+  cursor: pointer;
+}
+
+.instructor-sidebar__collapse-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================
+   02 — CREATE COURSE
+========================================== */
+
+.instructor-sidebar__create {
+  padding: 6px 16px 23px;
+}
+
+.instructor-sidebar__create-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid #dcebdc;
+  border-radius: 9px;
+  background: #e8f3e8;
+  color: #173f2c;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.instructor-sidebar__create-button:hover {
+  background: #ffffff;
+}
+
+.instructor-sidebar__create-button span {
+  flex: 1;
+  text-align: start;
+}
+
+/* ==========================================
+   03 — NAVIGATION
+========================================== */
+
+.instructor-sidebar__navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  flex: 1;
+  padding: 0 13px 25px;
+}
+
+.instructor-sidebar__group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.instructor-sidebar__group-title {
+  padding-inline: 13px;
+  color: #8fb39a;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+}
+
+.instructor-sidebar__group-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.instructor-sidebar__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 41px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  color: #bfd3c4;
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.instructor-sidebar__link:hover {
+  background: rgba(255, 255, 255, 0.075);
+  color: #ffffff;
+}
+
+.instructor-sidebar__link--active {
+  background: #315c43;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.instructor-sidebar__link--active::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 3px;
+  background: #c0e0c3;
+}
+
+.instructor-sidebar__link > svg:first-child {
+  flex-shrink: 0;
+}
+
+.instructor-sidebar__link-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.instructor-sidebar__active-arrow {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* ==========================================
+   04 — BOTTOM
+========================================== */
+
+.instructor-sidebar__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: auto;
+  padding: 16px 13px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.instructor-sidebar__website {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 13px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #bfd3c4;
+  font: inherit;
+  font-size: 11px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.instructor-sidebar__website:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.instructor-sidebar__website span {
+  flex: 1;
+}
+
+.instructor-sidebar__profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 59px;
+  padding: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #ffffff;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.instructor-sidebar__profile:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.instructor-sidebar__avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #a6c7ae;
+  color: #173f2c;
+  font-size: 12px;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.instructor-sidebar__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.instructor-sidebar__profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.instructor-sidebar__profile-info strong {
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.instructor-sidebar__profile-info small {
+  color: #9fbea9;
+  font-size: 10px;
+}
+
+/* ==========================================
+   05 — COLLAPSED STATE
+========================================== */
+
+.instructor-sidebar--collapsed
+.instructor-sidebar__brand {
+  justify-content: center;
+  flex-direction: column;
+  padding: 17px 7px;
+}
+
+.instructor-sidebar--collapsed
+.instructor-sidebar__brand-link {
+  justify-content: center;
+}
+
+.instructor-sidebar--collapsed
+.instructor-sidebar__create {
+  padding: 6px 10px 20px;
+}
+
+.instructor-sidebar--collapsed
+.instructor-sidebar__create-button {
+  padding: 10px;
+}
+
+.instructor-sidebar--collapsed
+.instructor-sidebar__navigation {
+  padding-inline: 9px;
+}
+
+.instructor-sidebar--collapsed
+.instructor-sidebar__group-divider {
+  display: block;
+  height: 1px;
+  margin: 0 10px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.instructor-sidebar--collapsed
+.instructor-sidebar__link {
+  justify-content: center;
+  padding: 11px 8px;
+}
+
+.instructor-sidebar--collapsed
+.instructor-sidebar__bottom {
+  padding-inline: 9px;
+}
+
+.instructor-sidebar--collapsed
+.instructor-sidebar__website,
+.instructor-sidebar--collapsed
+.instructor-sidebar__profile {
+  justify-content: center;
+  padding: 8px;
+}
+
+/* ==========================================
+   06 — FOCUS & RTL
+========================================== */
+
+.instructor-sidebar a:focus-visible,
+.instructor-sidebar button:focus-visible {
+  outline: 2px solid #b5e2be;
+  outline-offset: 3px;
+}
+
+.instructor-sidebar[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+.instructor-sidebar[dir="rtl"]
+.instructor-sidebar__group-title,
+.instructor-sidebar[dir="rtl"]
+.instructor-sidebar__brand-info small {
+  letter-spacing: 0;
+}
+
+/* ==========================================
+   07 — MOBILE
+========================================== */
+
+@media (max-width: 1023px) {
+  .instructor-sidebar__collapse-button {
+    display: none;
+  }
+
+  .instructor-sidebar--collapsed
+  .instructor-sidebar__brand {
+    flex-direction: row;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instructor-sidebar__link,
+  .instructor-sidebar__create-button {
+    transition: none;
+  }
+}

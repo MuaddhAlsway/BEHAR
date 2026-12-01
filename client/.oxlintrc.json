@@ -1,5 +1,9 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": [
+    "qa/instructor-overview-report/**",
+    "qa/instructor-overview-artifacts/**"
+  ],
   "plugins": ["react", "oxc"],
   "rules": {
     "react/rules-of-hooks": "error",

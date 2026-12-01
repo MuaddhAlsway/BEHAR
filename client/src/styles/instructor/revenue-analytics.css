@@ -1,0 +1,642 @@
+
+/* ==========================================================
+   BEHAR LMS
+   P15.01.03 — REVENUE ANALYTICS
+========================================================== */
+
+.instructor-revenue-analytics {
+  --ira-green: #173f2c;
+  --ira-green-soft: #315e40;
+  --ira-text: #52665a;
+  --ira-muted: #617268;
+  --ira-border: #e3ebe1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+
+  font-family: "Outfit", sans-serif;
+}
+
+.instructor-revenue-analytics *,
+.instructor-revenue-analytics *::before,
+.instructor-revenue-analytics *::after {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.instructor-revenue-analytics__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.instructor-revenue-analytics__heading-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.instructor-revenue-analytics__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #52735b;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.instructor-revenue-analytics__title {
+  margin: 0;
+  color: var(--ira-green);
+  font-size: clamp(21px, 2.2vw, 27px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+}
+
+.instructor-revenue-analytics__description {
+  margin: 0;
+  color: var(--ira-text);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* PERIOD SELECTOR */
+
+.instructor-revenue-analytics__period {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ira-text);
+  font-size: 11px;
+}
+
+.instructor-revenue-analytics__select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  border: 1px solid #dfe7de;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.instructor-revenue-analytics__select-wrap select {
+  appearance: none;
+  min-width: 132px;
+  padding: 11px 34px 11px 13px;
+
+  border: 0;
+  outline: 0;
+  background: transparent;
+
+  color: var(--ira-green);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.instructor-revenue-analytics__select-wrap svg {
+  position: absolute;
+  right: 11px;
+  pointer-events: none;
+}
+
+.instructor-revenue-analytics__select-wrap:focus-within {
+  outline: 2px solid #72977a;
+  outline-offset: 2px;
+}
+
+/* CHART CARD */
+
+.instructor-revenue-analytics__chart-card {
+  min-width: 0;
+  padding: 25px;
+
+  border: 1px solid var(--ira-border);
+  border-radius: 17px;
+  background: #fff;
+}
+
+.instructor-revenue-analytics__chart-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.instructor-revenue-analytics__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.instructor-revenue-analytics__summary-label {
+  color: var(--ira-text);
+  font-size: 12px;
+}
+
+.instructor-revenue-analytics__summary-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.instructor-revenue-analytics__amount {
+  color: var(--ira-green);
+  font-size: clamp(29px, 3vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.instructor-revenue-analytics__growth {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+
+  padding: 5px 8px;
+  border-radius: 6px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.instructor-revenue-analytics__growth.is-positive {
+  background: #e9f5eb;
+  color: #23683f;
+}
+
+.instructor-revenue-analytics__growth.is-negative {
+  background: #faeeee;
+  color: #b85a51;
+}
+
+.instructor-revenue-analytics__growth.is-neutral {
+  background: #f0f2ef;
+  color: #758679;
+}
+
+.instructor-revenue-analytics__comparison {
+  color: var(--ira-muted);
+  font-size: 11px;
+}
+
+/* METRIC SWITCH */
+
+.instructor-revenue-analytics__metric-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+
+  border: 1px solid var(--ira-border);
+  border-radius: 9px;
+  background: #f7f9f6;
+}
+
+.instructor-revenue-analytics__metric-switch button {
+  padding: 8px 13px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: transparent;
+  color: var(--ira-text);
+
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.instructor-revenue-analytics__metric-switch button.is-active {
+  background: #fff;
+  color: var(--ira-green);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.06);
+}
+
+.instructor-revenue-analytics__metric-switch button:focus-visible {
+  outline: 2px solid #72977a;
+  outline-offset: 2px;
+}
+
+/* CHART */
+
+.instructor-revenue-chart {
+  width: 100%;
+  margin-top: 30px;
+}
+
+.instructor-revenue-chart__canvas {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.instructor-revenue-chart__canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.instructor-revenue-chart__targets {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.instructor-revenue-chart__target {
+  position: absolute;
+  z-index: 2;
+
+  width: 25px;
+  height: 25px;
+
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+  cursor: crosshair;
+  pointer-events: auto;
+
+  transform: translate(-50%, -50%);
+}
+
+.instructor-revenue-chart__target:focus-visible {
+  outline: 2px solid #315e40;
+  outline-offset: 3px;
+}
+
+.instructor-revenue-chart__tooltip {
+  position: absolute;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  padding: 10px 13px;
+  border: 1px solid #dfe7de;
+  border-radius: 8px;
+
+  background: #fff;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+
+  transform: translate(-50%, -115%);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.instructor-revenue-chart__tooltip span {
+  color: #617268;
+  font-size: 10px;
+}
+
+.instructor-revenue-chart__tooltip strong {
+  color: #173f2c;
+  font-size: 13px;
+}
+
+/* INSIGHTS */
+
+.instructor-revenue-analytics__insights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.instructor-revenue-analytics__top-course,
+.instructor-revenue-analytics__growth-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+  min-height: 215px;
+  padding: 23px;
+
+  border-radius: 15px;
+}
+
+.instructor-revenue-analytics__top-course {
+  background: #173f2c;
+  color: #fff;
+}
+
+.instructor-revenue-analytics__growth-card {
+  border: 1px solid var(--ira-border);
+  background: #fff;
+}
+
+.instructor-revenue-analytics__insight-icon {
+  display: grid;
+  place-items: center;
+
+  width: 35px;
+  height: 35px;
+  margin-bottom: 15px;
+
+  border-radius: 9px;
+  background: #edf4ea;
+  color: #315e40;
+}
+
+.instructor-revenue-analytics__insight-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.instructor-revenue-analytics__top-course
+.instructor-revenue-analytics__insight-eyebrow {
+  color: #b5d1b6;
+}
+
+.instructor-revenue-analytics__growth-card
+.instructor-revenue-analytics__insight-eyebrow {
+  color: #5c6e62;
+}
+
+.instructor-revenue-analytics__insights h3 {
+  margin: 7px 0 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.instructor-revenue-analytics__insights strong {
+  margin-top: auto;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.instructor-revenue-analytics__growth-card strong {
+  color: #2d8050;
+}
+
+.instructor-revenue-analytics__insights p {
+  margin: 6px 0 0;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* COURSE BREAKDOWN */
+
+.instructor-revenue-analytics__breakdown {
+  padding: 24px;
+
+  border: 1px solid var(--ira-border);
+  border-radius: 15px;
+  background: #fff;
+}
+
+.instructor-revenue-analytics__breakdown-heading p {
+  margin: 8px 0 0;
+  color: var(--ira-text);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.instructor-revenue-analytics__course-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.instructor-revenue-analytics__course {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.instructor-revenue-analytics__course-rank {
+  width: 25px;
+  flex-shrink: 0;
+
+  color: #53665a;
+  font-size: 12px;
+}
+
+.instructor-revenue-analytics__course-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.instructor-revenue-analytics__course-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.instructor-revenue-analytics__course-details strong {
+  overflow: hidden;
+  color: #173f2c;
+  font-size: 12px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.instructor-revenue-analytics__course-details span {
+  color: #617268;
+  font-size: 11px;
+}
+
+.instructor-revenue-analytics__progress {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #edf2ea;
+}
+
+.instructor-revenue-analytics__progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #6c9e74;
+}
+
+.instructor-revenue-analytics__course-amount {
+  min-width: 80px;
+  color: #173f2c;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: end;
+}
+
+/* EMPTY STATE */
+
+.instructor-revenue-analytics__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 250px;
+  padding: 30px;
+  border: 1px solid var(--ira-border);
+  border-radius: 15px;
+  background: #fff;
+  text-align: center;
+}
+
+.instructor-revenue-analytics__empty h3 {
+  margin: 15px 0 5px;
+  font-size: 16px;
+}
+
+.instructor-revenue-analytics__empty p {
+  color: var(--ira-text);
+  font-size: 12px;
+}
+
+/* LOADING */
+
+.instructor-revenue-analytics__loading {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.instructor-revenue-analytics__skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e7ede5;
+}
+
+.instructor-revenue-analytics__skeleton--heading {
+  width: 45%;
+  height: 28px;
+}
+
+.instructor-revenue-analytics__skeleton--chart {
+  width: 100%;
+  height: 350px;
+}
+
+.instructor-revenue-analytics__skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+
+  transform: translateX(-100%);
+  animation: revenue-shimmer 1.5s infinite;
+}
+
+@keyframes revenue-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* RTL */
+
+.instructor-revenue-analytics[dir="rtl"] {
+  direction: rtl;
+}
+
+.instructor-revenue-analytics[dir="rtl"]
+.instructor-revenue-analytics__title,
+.instructor-revenue-analytics[dir="rtl"]
+.instructor-revenue-analytics__amount {
+  letter-spacing: 0;
+}
+
+.instructor-revenue-analytics[dir="rtl"]
+.instructor-revenue-analytics__select-wrap select {
+  padding: 11px 13px 11px 34px;
+}
+
+.instructor-revenue-analytics[dir="rtl"]
+.instructor-revenue-analytics__select-wrap svg {
+  right: auto;
+  left: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+  .instructor-revenue-analytics__heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .instructor-revenue-analytics__chart-card {
+    padding: 17px;
+  }
+
+  .instructor-revenue-analytics__chart-top {
+    flex-direction: column;
+  }
+
+  .instructor-revenue-analytics__insights {
+    grid-template-columns: 1fr;
+  }
+
+  .instructor-revenue-analytics__top-course,
+  .instructor-revenue-analytics__growth-card {
+    min-height: 195px;
+    padding: 20px;
+  }
+
+  .instructor-revenue-analytics__breakdown {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .instructor-revenue-analytics__period {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .instructor-revenue-analytics__metric-switch {
+    width: 100%;
+  }
+
+  .instructor-revenue-analytics__metric-switch button {
+    flex: 1;
+  }
+
+  .instructor-revenue-analytics__course {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .instructor-revenue-analytics__course-amount {
+    margin-inline-start: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instructor-revenue-analytics__skeleton::after {
+    animation: none;
+  }
+}

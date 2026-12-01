@@ -1,0 +1,399 @@
+
+/* ==========================================================
+   BEHAR LMS
+   P15.01.02 — INSTRUCTOR OVERVIEW STATS
+========================================================== */
+
+.instructor-overview-stats {
+  --ios-primary: #173f2c;
+  --ios-secondary: #52665a;
+  --ios-border: #e3ebe1;
+  --ios-surface: #ffffff;
+  --ios-accent: #edf4ea;
+
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+
+  width: 100%;
+  min-width: 0;
+
+  font-family: "Outfit", sans-serif;
+}
+
+.instructor-overview-stats *,
+.instructor-overview-stats *::before,
+.instructor-overview-stats *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================================
+   SECTION HEADER
+========================================================== */
+
+.instructor-overview-stats__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.instructor-overview-stats__heading-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.instructor-overview-stats__eyebrow {
+  color: #52735b;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+}
+
+.instructor-overview-stats__title {
+  margin: 0;
+  color: var(--ios-primary);
+  font-size: clamp(21px, 2.2vw, 27px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+}
+
+.instructor-overview-stats__description {
+  margin: 0;
+  color: var(--ios-secondary);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ==========================================================
+   PERIOD FILTER
+========================================================== */
+
+.instructor-overview-stats__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  min-height: 39px;
+  padding: 0 12px;
+
+  border: 1px solid #dfe7de;
+  border-radius: 9px;
+
+  background: #ffffff;
+  color: #315e40;
+}
+
+.instructor-overview-stats__filter select {
+  min-width: 125px;
+  padding: 9px 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: #315e40;
+
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.instructor-overview-stats__filter:focus-within {
+  outline: 2px solid #72977a;
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   KPI CARD
+========================================================== */
+
+.instructor-stat-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-width: 0;
+  min-height: 175px;
+  padding: 20px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--ios-border);
+  border-radius: 15px;
+
+  background: var(--ios-surface);
+
+  box-shadow: 0 3px 15px rgba(24, 63, 43, 0.018);
+
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.instructor-stat-card:hover {
+  border-color: #cbdcca;
+  box-shadow: 0 9px 24px rgba(24, 63, 43, 0.045);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================
+   CARD TOP
+========================================================== */
+
+.instructor-stat-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.instructor-stat-card__label {
+  padding-top: 3px;
+
+  color: #5c6e62;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+.instructor-stat-card__icon {
+  display: grid;
+  place-items: center;
+
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+
+  border-radius: 11px;
+  background: var(--ios-accent);
+  color: #315e40;
+}
+
+/* ==========================================================
+   CARD VALUE
+========================================================== */
+
+.instructor-stat-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.instructor-stat-card__value {
+  color: var(--ios-primary);
+
+  font-size: clamp(27px, 2.6vw, 36px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   CARD FOOTER
+========================================================== */
+
+.instructor-stat-card__footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.instructor-stat-card__trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.instructor-stat-card__trend--positive {
+  color: #2d8050;
+}
+
+.instructor-stat-card__trend--negative {
+  color: #b85a51;
+}
+
+.instructor-stat-card__trend--neutral {
+  color: #758679;
+}
+
+.instructor-stat-card__comparison {
+  color: #617268;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ==========================================================
+   SKELETON LOADING
+========================================================== */
+
+.instructor-stat-card--loading {
+  pointer-events: none;
+}
+
+.instructor-stat-skeleton {
+  position: relative;
+  overflow: hidden;
+
+  border-radius: 6px;
+  background: #e7ede5;
+}
+
+.instructor-stat-skeleton::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.65),
+    transparent
+  );
+
+  transform: translateX(-100%);
+  animation: instructor-stat-shimmer 1.5s infinite;
+}
+
+.instructor-stat-skeleton--label {
+  width: 56%;
+  height: 12px;
+}
+
+.instructor-stat-skeleton--icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+}
+
+.instructor-stat-skeleton--value {
+  width: 65%;
+  height: 36px;
+}
+
+.instructor-stat-skeleton--trend {
+  width: 80%;
+  height: 12px;
+}
+
+@keyframes instructor-stat-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ==========================================================
+   RTL SUPPORT
+========================================================== */
+
+.instructor-overview-stats[dir="rtl"] {
+  direction: rtl;
+}
+
+.instructor-overview-stats[dir="rtl"]
+.instructor-overview-stats__eyebrow,
+.instructor-overview-stats[dir="rtl"]
+.instructor-stat-card__label {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.instructor-overview-stats[dir="rtl"]
+.instructor-overview-stats__title,
+.instructor-overview-stats[dir="rtl"]
+.instructor-stat-card__value {
+  letter-spacing: 0;
+}
+
+/* ==========================================================
+   TABLET
+========================================================== */
+
+@media (max-width: 1199px) {
+  .instructor-stat-card {
+    min-height: 170px;
+  }
+}
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width: 767px) {
+  .instructor-overview-stats {
+    gap: 17px;
+  }
+
+  .instructor-overview-stats__heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .instructor-overview-stats__title {
+    font-size: 23px;
+  }
+
+  .instructor-stat-card {
+    min-height: 155px;
+    padding: 17px;
+  }
+
+  .instructor-stat-card__value {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .instructor-overview-stats__filter {
+    width: 100%;
+  }
+
+  .instructor-overview-stats__filter select {
+    flex: 1;
+    width: 100%;
+  }
+
+  .instructor-stat-card {
+    min-height: 150px;
+  }
+}
+
+/* ==========================================================
+   REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .instructor-stat-card {
+    transition: none;
+  }
+
+  .instructor-stat-card:hover {
+    transform: none;
+  }
+
+  .instructor-stat-skeleton::after {
+    animation: none;
+  }
+}

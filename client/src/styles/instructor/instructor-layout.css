@@ -1,0 +1,511 @@
+
+/* ==========================================
+   BEHAR LMS
+   P15.00.02 — Instructor Layout
+   Integrated Instructor Sidebar
+========================================== */
+
+/* ==========================================
+   00 — DESIGN TOKENS & ROOT LAYOUT
+========================================== */
+
+.instructor-layout {
+  --instructor-green: #173f2c;
+  --instructor-green-dark: #102e20;
+  --instructor-green-light: #eaf2eb;
+
+  --instructor-bg: #f7f8f5;
+  --instructor-surface: #ffffff;
+  --instructor-border: #e5eae4;
+
+  --instructor-text: #223b2c;
+  --instructor-muted: #829087;
+
+  --instructor-sidebar-width: 260px;
+  --instructor-topbar-height: 78px;
+  --instructor-mobile-header-height: 66px;
+
+  display: grid;
+  grid-template-columns:
+    var(--instructor-sidebar-width)
+    minmax(0, 1fr);
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background: var(--instructor-bg);
+  color: var(--instructor-text);
+
+  font-family: "Outfit", sans-serif;
+  text-align: start;
+}
+
+.instructor-layout *,
+.instructor-layout *::before,
+.instructor-layout *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   01 — SIDEBAR CONTAINER
+========================================== */
+
+.instructor-layout__sidebar {
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  width: var(--instructor-sidebar-width);
+  height: 100vh;
+  height: 100dvh;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  background: var(--instructor-green);
+  color: #ffffff;
+
+  z-index: 40;
+}
+
+/* ==========================================
+   02 — COLLAPSIBLE DESKTOP SIDEBAR
+========================================== */
+
+@media (min-width: 1024px) {
+  .instructor-layout {
+    transition: grid-template-columns 220ms ease;
+  }
+
+  .instructor-layout[data-sidebar-collapsed="true"] {
+    --instructor-sidebar-width: 84px;
+  }
+
+  .instructor-layout__sidebar {
+    transition: width 220ms ease;
+  }
+}
+
+/* ==========================================
+   03 — SHARED BRAND ELEMENTS
+========================================== */
+
+.instructor-layout__brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 41px;
+  height: 41px;
+  flex-shrink: 0;
+
+  border-radius: 11px;
+
+  background: #f0f5ee;
+  color: var(--instructor-green);
+
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.09em;
+}
+
+.instructor-layout__brand-mark span {
+  color: #8eb99a;
+}
+
+.instructor-layout__brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.instructor-layout__brand-copy strong {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.instructor-layout__brand-copy > span {
+  color: #bbd0c0;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   04 — MAIN WORKSPACE
+========================================== */
+
+.instructor-layout__workspace {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ==========================================
+   05 — TOPBAR SHELL
+   P15.00.03 will replace placeholder
+========================================== */
+
+.instructor-layout__topbar {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+  min-height: var(--instructor-topbar-height);
+  padding: 0 35px;
+
+  border-bottom: 1px solid var(--instructor-border);
+  background: var(--instructor-surface);
+}
+
+.instructor-layout__topbar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.instructor-layout__topbar-line {
+  display: block;
+
+  width: 150px;
+  height: 14px;
+
+  border-radius: 5px;
+  background: #eef2ed;
+}
+
+.instructor-layout__topbar-label {
+  color: #a0aaa1;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================
+   06 — MAIN CONTENT
+========================================== */
+
+.instructor-layout__main {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  outline: none;
+}
+
+.instructor-layout__main:focus-visible {
+  outline: 2px solid #78a788;
+  outline-offset: -2px;
+}
+
+.instructor-layout__content {
+  width: 100%;
+  min-width: 0;
+  max-width: 1800px;
+
+  margin-inline: auto;
+  padding: 32px 35px 60px;
+}
+
+/* ==========================================
+   07 — FOOTER
+========================================== */
+
+.instructor-layout__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  min-height: 58px;
+  padding: 15px 35px;
+
+  border-top: 1px solid var(--instructor-border);
+
+  color: #52665a;
+  font-size: 10px;
+}
+
+/* ==========================================
+   08 — MOBILE HEADER
+========================================== */
+
+.instructor-layout__mobile-header {
+  display: none;
+}
+
+.instructor-layout__menu-toggle,
+.instructor-layout__close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 10px;
+
+  background: transparent;
+  color: #ffffff;
+
+  font: inherit;
+  cursor: pointer;
+}
+
+.instructor-layout__menu-toggle:hover,
+.instructor-layout__close-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.instructor-layout__menu-toggle:focus-visible,
+.instructor-layout__close-button:focus-visible {
+  outline: 2px solid #a6d4b2;
+  outline-offset: 3px;
+}
+
+.instructor-layout__sidebar-mobile-heading {
+  display: none;
+}
+
+.instructor-layout__backdrop {
+  display: none;
+}
+
+/* ==========================================
+   09 — RTL SUPPORT
+========================================== */
+
+.instructor-layout[dir="rtl"] {
+  direction: rtl;
+}
+
+.instructor-layout[dir="rtl"]
+.instructor-layout__brand-copy strong {
+  letter-spacing: 0;
+}
+
+/* ==========================================
+   10 — TABLET
+========================================== */
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .instructor-layout {
+    --instructor-sidebar-width: 235px;
+  }
+
+  .instructor-layout__topbar {
+    padding-inline: 25px;
+  }
+
+  .instructor-layout__content {
+    padding: 28px 25px 50px;
+  }
+
+  .instructor-layout__footer {
+    padding-inline: 25px;
+  }
+}
+
+/* ==========================================
+   11 — MOBILE DRAWER
+========================================== */
+
+@media (max-width: 1023px) {
+  .instructor-layout,
+  .instructor-layout[data-sidebar-collapsed="true"] {
+    display: flex;
+    flex-direction: column;
+
+    --instructor-sidebar-width: 260px;
+  }
+
+  /* Mobile header */
+
+  .instructor-layout__mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 35;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    min-height: var(--instructor-mobile-header-height);
+    padding: 0 20px;
+
+    background: var(--instructor-green);
+    color: #ffffff;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .instructor-layout__mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .instructor-layout__mobile-header
+  .instructor-layout__brand-mark {
+    width: 37px;
+    height: 37px;
+    font-size: 21px;
+  }
+
+  .instructor-layout__menu-toggle {
+    flex-shrink: 0;
+  }
+
+  /* Mobile sidebar drawer */
+
+  .instructor-layout__sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+
+    width: min(290px, 86vw);
+    height: 100vh;
+    height: 100dvh;
+
+    transform: translateX(-105%);
+    visibility: hidden;
+
+    transition:
+      transform 240ms ease,
+      visibility 240ms ease;
+
+    z-index: 60;
+  }
+
+  /* RTL: drawer enters from the right */
+
+  .instructor-layout[dir="rtl"]
+  .instructor-layout__sidebar {
+    transform: translateX(105%);
+  }
+
+  /* Open drawer */
+
+  .instructor-layout__sidebar--open,
+  .instructor-layout[dir="rtl"]
+  .instructor-layout__sidebar--open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  /* Mobile sidebar heading */
+
+  .instructor-layout__sidebar-mobile-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 12px;
+
+    min-height: 65px;
+    padding: 12px 20px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Mobile overlay */
+
+  .instructor-layout__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    border: 0;
+
+    background: rgba(8, 22, 14, 0.58);
+    cursor: pointer;
+  }
+
+  /* Workspace */
+
+  .instructor-layout__workspace {
+    min-height: calc(
+      100dvh - var(--instructor-mobile-header-height)
+    );
+  }
+
+  .instructor-layout__topbar {
+    min-height: 65px;
+    padding-inline: 20px;
+  }
+
+  .instructor-layout__content {
+    padding: 25px 20px 45px;
+  }
+
+  .instructor-layout__footer {
+    padding-inline: 20px;
+  }
+}
+
+/* ==========================================
+   12 — SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .instructor-layout__mobile-header {
+    padding-inline: 15px;
+  }
+
+  .instructor-layout__topbar {
+    padding-inline: 15px;
+  }
+
+  .instructor-layout__content {
+    padding: 22px 15px 38px;
+  }
+
+  .instructor-layout__footer {
+    padding: 15px;
+  }
+
+  .instructor-layout__topbar-label {
+    display: none;
+  }
+
+  .instructor-layout__topbar-line {
+    width: 115px;
+  }
+}
+
+/* ==========================================
+   13 — REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .instructor-layout,
+  .instructor-layout__sidebar {
+    transition: none;
+  }
+}

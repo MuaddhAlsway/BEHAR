@@ -1,0 +1,447 @@
+
+/* ==========================================
+   BEHAR LMS
+   P15.01.01 — INSTRUCTOR OVERVIEW HEADER
+========================================== */
+
+.instructor-overview-header {
+  --ioh-green: #173f2c;
+  --ioh-green-deep: #103321;
+  --ioh-green-light: #b1d6a9;
+  --ioh-white: #ffffff;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 360px;
+  padding: 30px 36px;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      112deg,
+      #173f2c 0%,
+      #153b29 58%,
+      #103321 100%
+    );
+
+  color: var(--ioh-white);
+  font-family: "Outfit", sans-serif;
+}
+
+.instructor-overview-header *,
+.instructor-overview-header *::before,
+.instructor-overview-header *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   TOP METADATA
+========================================== */
+
+.instructor-overview-header__top {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.instructor-overview-header__identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.instructor-overview-header__icon {
+  display: grid;
+  place-items: center;
+
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+
+  border: 1px solid rgba(210, 238, 211, 0.15);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.075);
+  color: #dcebd8;
+}
+
+.instructor-overview-header__eyebrow {
+  color: #d3e4d1;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  line-height: 1.6;
+}
+
+.instructor-overview-header__date {
+  color: #bbd3bf;
+  font-size: 11px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.instructor-overview-header__body {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 750px;
+
+  margin: 30px 0 34px;
+}
+
+.instructor-overview-header__subtitle {
+  margin: 0 0 13px;
+
+  color: #b8d4b8;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.instructor-overview-header__title {
+  margin: 0;
+
+  color: #ffffff;
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.052em;
+
+  overflow-wrap: anywhere;
+}
+
+.instructor-overview-header__name {
+  color: #ffffff;
+}
+
+.instructor-overview-header__period {
+  color: var(--ioh-green-light);
+}
+
+.instructor-overview-header__description {
+  max-width: 530px;
+
+  margin: 17px 0 0;
+
+  color: #c8dbcb;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+/* ==========================================
+   ACTIONS
+========================================== */
+
+.instructor-overview-header__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+
+  margin-top: 25px;
+}
+
+.instructor-overview-header__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 44px;
+  padding: 11px 17px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.instructor-overview-header__button--primary {
+  background: #e5f0df;
+  color: #173f2c;
+}
+
+.instructor-overview-header__button--primary:hover {
+  background: #ffffff;
+  color: #173f2c;
+  transform: translateY(-2px);
+}
+
+.instructor-overview-header__button--secondary {
+  border-color: rgba(221, 240, 219, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+}
+
+.instructor-overview-header__button--secondary:hover {
+  border-color: rgba(221, 240, 219, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.instructor-overview-header__button:focus-visible {
+  outline: 2px solid #dcebd8;
+  outline-offset: 4px;
+}
+
+.instructor-overview-header__button[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.instructor-overview-header__button[aria-disabled="true"]:hover {
+  transform: none;
+}
+
+/* ==========================================
+   BOTTOM METADATA
+========================================== */
+
+.instructor-overview-header__bottom {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding-top: 19px;
+
+  border-top: 1px solid rgba(223, 239, 220, 0.17);
+}
+
+.instructor-overview-header__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #d4e8d1;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.instructor-overview-header__status svg {
+  flex-shrink: 0;
+  color: #a8d8a9;
+}
+
+.instructor-overview-header__portal {
+  color: #a8c3ac;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================
+   DECORATIVE ART
+========================================== */
+
+.instructor-overview-header__art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.instructor-overview-header__orbit {
+  position: absolute;
+
+  top: 48%;
+  inset-inline-end: -180px;
+
+  width: 430px;
+  height: 430px;
+
+  border: 1px solid rgba(216, 239, 212, 0.1);
+  border-radius: 50%;
+
+  transform: translateY(-50%);
+}
+
+.instructor-overview-header__orbit--two {
+  inset-inline-end: -275px;
+  width: 620px;
+  height: 620px;
+
+  border-color: rgba(216, 239, 212, 0.07);
+}
+
+.instructor-overview-header__orbit--three {
+  inset-inline-end: -375px;
+  width: 820px;
+  height: 820px;
+
+  border-color: rgba(216, 239, 212, 0.045);
+}
+
+.instructor-overview-header__art-dot {
+  position: absolute;
+
+  top: 22%;
+  inset-inline-end: 14%;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+  background: #b1d6a9;
+
+  box-shadow: 0 0 35px rgba(177, 214, 169, 0.6);
+}
+
+/* ==========================================
+   RTL
+========================================== */
+
+.instructor-overview-header[dir="rtl"] {
+  direction: rtl;
+}
+
+.instructor-overview-header[dir="rtl"]
+.instructor-overview-header__eyebrow,
+.instructor-overview-header[dir="rtl"]
+.instructor-overview-header__portal {
+  letter-spacing: 0;
+}
+
+.instructor-overview-header[dir="rtl"]
+.instructor-overview-header__title {
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.instructor-overview-header[dir="rtl"]
+.instructor-overview-header__body {
+  max-width: 780px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1023px) {
+  .instructor-overview-header {
+    min-height: 340px;
+    padding: 28px;
+  }
+
+  .instructor-overview-header__title {
+    font-size: clamp(29px, 4.5vw, 43px);
+  }
+
+  .instructor-overview-header__orbit {
+    opacity: 0.65;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+  .instructor-overview-header {
+    min-height: auto;
+    padding: 24px 21px;
+    border-radius: 14px;
+  }
+
+  .instructor-overview-header__top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .instructor-overview-header__body {
+    margin: 31px 0 35px;
+  }
+
+  .instructor-overview-header__title {
+    font-size: clamp(29px, 7vw, 38px);
+  }
+
+  .instructor-overview-header__description {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .instructor-overview-header__bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .instructor-overview-header__orbit {
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 480px) {
+  .instructor-overview-header {
+    padding: 22px 18px;
+  }
+
+  .instructor-overview-header__eyebrow {
+    font-size: 9px;
+  }
+
+  .instructor-overview-header__title {
+    font-size: 30px;
+  }
+
+  .instructor-overview-header__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .instructor-overview-header__button {
+    width: 100%;
+  }
+
+  .instructor-overview-header__portal {
+    font-size: 8px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .instructor-overview-header__button {
+    transition: none;
+  }
+}

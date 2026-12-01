@@ -1,0 +1,626 @@
+
+/* ==========================================
+   BEHAR LMS
+   P15.00.03 — Instructor Topbar
+========================================== */
+
+.instructor-topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  font-family: "Outfit", sans-serif;
+}
+
+.instructor-topbar *,
+.instructor-topbar *::before,
+.instructor-topbar *::after {
+  box-sizing: border-box;
+}
+
+.instructor-topbar button,
+.instructor-topbar input {
+  font: inherit;
+}
+
+/* ==========================================
+   01 — PAGE IDENTITY
+========================================== */
+
+.instructor-topbar__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.instructor-topbar__breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: #52665a;
+  font-size: 10px;
+}
+
+.instructor-topbar__breadcrumbs button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #718875;
+  cursor: pointer;
+}
+
+.instructor-topbar__breadcrumb-current {
+  color: #4e7058;
+  font-weight: 600;
+}
+
+.instructor-topbar__page-title {
+  margin: 0;
+  color: #173f2c;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+/* ==========================================
+   02 — ACTIONS
+========================================== */
+
+.instructor-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.instructor-topbar__action-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.instructor-topbar__icon-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e6ebe5;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #3e5a47;
+  cursor: pointer;
+}
+
+.instructor-topbar__icon-button:hover {
+  background: #f3f7f2;
+  border-color: #cadbcd;
+}
+
+.instructor-topbar__search-trigger {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 240px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #e6ebe5;
+  border-radius: 10px;
+  background: #f9faf8;
+  color: #52665a;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.instructor-topbar__search-trigger span {
+  flex: 1;
+  text-align: start;
+}
+
+.instructor-topbar__search-trigger kbd {
+  padding: 4px 6px;
+  border: 1px solid #e4eae2;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #52665a;
+  font-size: 9px;
+}
+
+/* ==========================================
+   03 — NOTIFICATION INDICATOR
+========================================== */
+
+.instructor-topbar__notification-dot {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 7px;
+  width: 7px;
+  height: 7px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #d77c59;
+}
+
+/* ==========================================
+   04 — PROFILE TRIGGER
+========================================== */
+
+.instructor-topbar__profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 3px 7px 3px 3px;
+  border: 1px solid #e6ebe5;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #59735e;
+  cursor: pointer;
+}
+
+.instructor-topbar__avatar {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #dceadf;
+  color: #173f2c;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.instructor-topbar__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================
+   05 — CREATE COURSE
+========================================== */
+
+.instructor-topbar__create-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 13px;
+  border: 1px solid #173f2c;
+  border-radius: 9px;
+  background: #173f2c;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.instructor-topbar__create-button:hover {
+  background: #24543a;
+}
+
+/* ==========================================
+   06 — POPOVERS
+========================================== */
+
+.instructor-topbar__popover {
+  position: absolute;
+  top: calc(100% + 12px);
+  inset-inline-end: 0;
+  z-index: 100;
+  width: 280px;
+  padding: 9px;
+  border: 1px solid #e3eae2;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 18px 55px rgba(21, 45, 27, 0.12);
+  color: #223b2c;
+}
+
+.instructor-topbar__popover--small {
+  width: 180px;
+}
+
+.instructor-topbar__popover--notifications {
+  width: 350px;
+  max-width: calc(100vw - 30px);
+  padding: 0;
+  overflow: hidden;
+}
+
+.instructor-topbar__popover--profile {
+  width: 230px;
+}
+
+.instructor-topbar__popover-title {
+  display: block;
+  padding: 10px 11px;
+  color: #52665a;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.instructor-topbar__language-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #294833;
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.instructor-topbar__language-option:hover {
+  background: #f1f6f0;
+}
+
+/* ==========================================
+   07 — NOTIFICATIONS PANEL
+========================================== */
+
+.instructor-topbar__popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px;
+  border-bottom: 1px solid #edf0eb;
+}
+
+.instructor-topbar__popover-header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.instructor-topbar__popover-header strong {
+  font-size: 13px;
+}
+
+.instructor-topbar__popover-header small {
+  color: #7c9983;
+  font-size: 10px;
+}
+
+.instructor-topbar__popover-header button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: #eff5ef;
+  color: #315f40;
+  cursor: pointer;
+}
+
+.instructor-topbar__notification-list {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.instructor-topbar__notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-bottom: 1px solid #edf0eb;
+  background: #ffffff;
+  text-align: start;
+  cursor: pointer;
+}
+
+.instructor-topbar__notification:hover {
+  background: #f8faf7;
+}
+
+.instructor-topbar__notification--unread {
+  background: #f5f9f4;
+}
+
+.instructor-topbar__notification-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #e6f0e7;
+  color: #315f40;
+}
+
+.instructor-topbar__notification-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.instructor-topbar__notification-content strong {
+  color: #25432e;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.instructor-topbar__notification-content small {
+  color: #849187;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.instructor-topbar__notification-content em {
+  color: #a0aba1;
+  font-size: 9px;
+  font-style: normal;
+}
+
+.instructor-topbar__unread-indicator {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #6caa7b;
+}
+
+/* ==========================================
+   08 — PROFILE POPOVER
+========================================== */
+
+.instructor-topbar__profile-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid #edf0eb;
+}
+
+.instructor-topbar__profile-heading strong {
+  color: #23412d;
+  font-size: 12px;
+}
+
+.instructor-topbar__profile-heading small {
+  color: #8a998e;
+  font-size: 10px;
+}
+
+.instructor-topbar__popover--profile > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #34523d;
+  font-size: 11px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.instructor-topbar__popover--profile > button:hover {
+  background: #f1f6f0;
+}
+
+/* ==========================================
+   09 — SEARCH PANEL
+========================================== */
+
+.instructor-topbar__search-overlay {
+  position: absolute;
+  top: calc(100% + 15px);
+  inset-inline-end: 0;
+  z-index: 110;
+  width: min(480px, calc(100vw - 30px));
+}
+
+.instructor-topbar__search-panel {
+  overflow: hidden;
+  border: 1px solid #e2e9e1;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 20px 65px rgba(20, 45, 27, 0.14);
+}
+
+.instructor-topbar__search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-bottom: 1px solid #edf1ec;
+  color: #6b8872;
+}
+
+.instructor-topbar__search-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #23412d;
+  font-size: 13px;
+}
+
+.instructor-topbar__search-input-wrap button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: #f0f4ef;
+  color: #607a66;
+  cursor: pointer;
+}
+
+.instructor-topbar__search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 340px;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.instructor-topbar__search-hint {
+  padding: 9px;
+  color: #9aa69b;
+  font-size: 10px;
+}
+
+.instructor-topbar__search-results > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #345640;
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.instructor-topbar__search-results > button:hover {
+  background: #f0f6ef;
+}
+
+.instructor-topbar__search-results > button span {
+  flex: 1;
+}
+
+.instructor-topbar__no-results {
+  padding: 15px;
+  color: #89988d;
+  font-size: 12px;
+}
+
+/* ==========================================
+   10 — FOCUS & RTL
+========================================== */
+
+.instructor-topbar button:focus-visible,
+.instructor-topbar input:focus-visible {
+  outline: 2px solid #76a984;
+  outline-offset: 2px;
+}
+
+.instructor-topbar[dir="rtl"] {
+  direction: rtl;
+}
+
+.instructor-topbar[dir="rtl"]
+.instructor-topbar__page-title {
+  letter-spacing: 0;
+}
+
+/* ==========================================
+   11 — RESPONSIVE
+========================================== */
+
+@media (max-width: 1350px) {
+  .instructor-topbar__search-trigger {
+    width: 190px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .instructor-topbar__search-trigger {
+    width: 38px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .instructor-topbar__search-trigger span,
+  .instructor-topbar__search-trigger kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .instructor-topbar {
+    gap: 12px;
+  }
+
+  .instructor-topbar__page-title {
+    font-size: 17px;
+  }
+
+  .instructor-topbar__breadcrumbs {
+    font-size: 9px;
+  }
+
+  .instructor-topbar__actions {
+    gap: 6px;
+  }
+
+  .instructor-topbar__icon-button,
+  .instructor-topbar__search-trigger {
+    width: 34px;
+    height: 34px;
+  }
+
+  .instructor-topbar__create-button {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+  }
+
+  .instructor-topbar__create-button span,
+  .instructor-topbar__create-button > svg:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .instructor-topbar__breadcrumbs {
+    display: none;
+  }
+
+  .instructor-topbar__page-title {
+    font-size: 15px;
+  }
+
+  .instructor-topbar__profile-trigger {
+    padding: 2px;
+  }
+
+  .instructor-topbar__profile-trigger > svg {
+    display: none;
+  }
+
+  .instructor-topbar__search-overlay {
+    inset-inline-end: -15px;
+  }
+
+  .instructor-topbar__popover--notifications {
+    width: min(350px, calc(100vw - 30px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instructor-topbar * {
+    scroll-behavior: auto;
+  }
+}

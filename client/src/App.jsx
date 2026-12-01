@@ -70,6 +70,29 @@ import Settings from "./pages/student/Settings";
 import Achievements from "./components/student/achievements/Achievements";
 
 // ==========================================
+// P15 — INSTRUCTOR DASHBOARD
+// ==========================================
+
+// P15.00.01 — Instructor Layout
+import InstructorLayout from "./layouts/InstructorLayout";
+
+// P15.01 — Instructor Overview
+// Contains:
+// P15.01.01 — Overview Header
+// P15.01.02 — Overview Stats
+// P15.01.03 — Revenue Analytics
+// P15.01.04 — Course Performance
+// P15.01.05 — Recent Activity
+// P15.01.06 — Instructor Tasks
+// P15.01.07 — Integration & QA
+// P15.01.08 — Browser QA
+import InstructorOverview from "./pages/instructor/InstructorOverview";
+
+// P15.02 — Instructor Course Management
+// P15.02.01 — Course Management Header
+import InstructorCourses from "./pages/instructor/InstructorCourses";
+
+// ==========================================
 // APPLICATION CONTEXT PROVIDERS
 // ==========================================
 
@@ -212,6 +235,7 @@ function LocaleUrlSync() {
     }
 
     document.documentElement.lang = locale;
+
     document.documentElement.dir =
       locale === "ar" ? "rtl" : "ltr";
 
@@ -243,6 +267,19 @@ function PublicLayout({ children }) {
       <ScrollToTop />
     </>
   );
+}
+
+// ==========================================
+// LOCALE-AWARE ACHIEVEMENTS
+// ==========================================
+
+function LocalizedAchievements() {
+  const { pathname } = useLocation();
+
+  const language =
+    getLocaleFromPath(pathname) || "en";
+
+  return <Achievements language={language} />;
 }
 
 // ==========================================
@@ -337,9 +374,7 @@ function App() {
                   {/* P14.5 — Achievements */}
                   <Route
                     path="achievements"
-                    element={
-                      <Achievements language="en" />
-                    }
+                    element={<LocalizedAchievements />}
                   />
 
                   {/* P14.8 — Assignments */}
@@ -395,17 +430,6 @@ function App() {
                   {/* ==================================
                       P14.16 — STUDENT PAYMENTS
                       & BILLING
-
-                      Features:
-                      - Payment overview
-                      - Total spent
-                      - Order statistics
-                      - Transaction history
-                      - Payment status
-                      - Receipts
-                      - Order details
-                      - Refund requests
-                      - Future payment gateway integration
                   ================================== */}
 
                   <Route
@@ -415,19 +439,6 @@ function App() {
 
                   {/* ==================================
                       P14.17 — STUDENT SETTINGS
-
-                      Features:
-                      - Profile settings
-                      - Account preferences
-                      - Security settings
-                      - Notification preferences
-                      - Learning preferences
-                      - Language and appearance
-                      - Account management
-                      - Help and support
-
-                      Frontend-only implementation.
-                      Backend integration deferred.
                   ================================== */}
 
                   <Route
@@ -442,6 +453,10 @@ function App() {
 
                   {/* ==================================
                       INVALID STUDENT ROUTES
+
+                      StudentLayout stays mounted.
+                      Existing NotFound appears
+                      inside the Student Outlet.
                   ================================== */}
 
                   <Route
@@ -454,8 +469,8 @@ function App() {
                 {/* ==================================
                     P14.3 — STUDENT LEARNING PLAYER
 
-                    Focused learning workspace
-                    Without Student Dashboard sidebar
+                    Focused learning workspace.
+                    Without Student Dashboard sidebar.
                 ================================== */}
 
                 <Route
@@ -469,7 +484,98 @@ function App() {
                 />
 
                 {/* ==================================
+                    P15 — INSTRUCTOR DASHBOARD
+
+                    P15.00.01 — Instructor Layout
+                    P15.00.02 — Instructor Sidebar
+                    P15.00.03 — Instructor Topbar
+                    P15.00.04 — 404 Route Fallback
+
+                    P15.01 — Instructor Overview
+                    P15.02 — Course Management
+                ================================== */}
+
+                <Route
+                  path=":lang?/instructor"
+                  element={<InstructorLayout />}
+                >
+
+                  {/* ==================================
+                      P15.01 — INSTRUCTOR OVERVIEW
+
+                      Contains:
+                      - Overview Header
+                      - Overview Stats
+                      - Revenue Analytics
+                      - Course Performance
+                      - Recent Activity
+                      - Instructor Tasks
+
+                      Status: COMPLETE
+                  ================================== */}
+
+                  <Route
+                    index
+                    element={<InstructorOverview />}
+                  />
+
+                  {/* ==================================
+                      P15.02 — COURSE MANAGEMENT
+
+                      P15.02.01 — Course Management Header
+
+                      Supports:
+                      /en/instructor/courses
+                      /ar/instructor/courses
+
+                      Uses existing InstructorLayout.
+                  ================================== */}
+
+                  <Route
+                    path="courses"
+                    element={<InstructorCourses />}
+                  />
+
+                  {/* ==================================
+                      FUTURE INSTRUCTOR ROUTES
+
+                      courses/new
+                      students
+                      assignments
+                      assessments
+                      discussions
+                      analytics
+                      earnings
+                      reviews
+                      notifications
+                      settings
+                  ================================== */}
+
+                  {/* ==================================
+                      INVALID INSTRUCTOR ROUTES
+
+                      Reuse original NotFound.
+
+                      InstructorLayout stays mounted:
+                      - Sidebar
+                      - Topbar
+                      - Footer
+
+                      Only Outlet content changes.
+                  ================================== */}
+
+                  <Route
+                    path="*"
+                    element={<NotFound />}
+                  />
+
+                </Route>
+
+                {/* ==================================
                     GLOBAL 404
+
+                    Outside Student and Instructor
+                    Dashboard layouts.
                 ================================== */}
 
                 <Route
@@ -487,7 +593,9 @@ function App() {
                   GLOBAL ACHIEVEMENT CELEBRATIONS
               ================================== */}
 
-              <GamificationCelebrationHost language="en" />
+              <GamificationCelebrationHost
+                language="en"
+              />
 
             </ReviewsProvider>
           </WishlistProvider>

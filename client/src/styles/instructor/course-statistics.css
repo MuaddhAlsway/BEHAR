@@ -1,0 +1,391 @@
+
+/* ==========================================
+   BEHAR — P15.02.02
+   INSTRUCTOR COURSE STATISTICS
+========================================== */
+
+.course-statistics {
+  --cs-forest: #173f2c;
+  --cs-muted: #52665a;
+  --cs-border: #e4e9e2;
+  --cs-surface: #ffffff;
+
+  width: 100%;
+  min-width: 0;
+  color: var(--cs-forest);
+  font-family: "Outfit", sans-serif;
+}
+
+.course-statistics-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.course-statistics-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.11em;
+}
+
+.course-statistics-heading h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.course-statistics-heading p {
+  max-width: 520px;
+  margin: 10px 0 0;
+  color: var(--cs-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.course-statistics-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 3px;
+}
+
+.course-statistics-total span {
+  color: var(--cs-muted);
+  font-size: 11px;
+}
+
+.course-statistics-total strong {
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.course-statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.course-statistics-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 220px;
+  padding: 22px;
+  border: 1px solid var(--cs-border);
+  border-radius: 17px;
+  background: var(--cs-surface);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.course-statistics-card:hover {
+  border-color: #c7d5c9;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgb(23 63 44 / 5%);
+}
+
+.cs-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cs-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #eff4ed;
+  color: #285d3d;
+}
+
+.cs-card-arrow {
+  color: #52665a;
+}
+
+.cs-card-content {
+  margin: 22px 0 20px;
+}
+
+.cs-card-value {
+  display: block;
+  margin-bottom: 10px;
+  font-size: clamp(30px, 2.8vw, 43px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-card-label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cs-card-note {
+  margin: 6px 0 0;
+  color: var(--cs-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.cs-progress,
+.cs-card-bottom-accent {
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 100px;
+  background: #edf1eb;
+}
+
+.cs-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #285d3d;
+  transition: width 250ms ease;
+}
+
+.course-statistics-card--drafts .cs-card-icon {
+  background: #f8f1e5;
+  color: #997039;
+}
+
+.course-statistics-card--drafts .cs-progress-fill {
+  background: #b48a45;
+}
+
+.course-statistics-card--pending .cs-card-icon {
+  background: #eef1f7;
+  color: #5e7197;
+}
+
+.course-statistics-card--pending .cs-progress-fill {
+  background: #7385a5;
+}
+
+.course-statistics-card--enrollments .cs-card-icon {
+  background: #e8f2ee;
+  color: #39715c;
+}
+
+.course-statistics-card--enrollments
+.cs-card-bottom-accent {
+  background: linear-gradient(
+    90deg,
+    #173f2c,
+    #8caf91
+  );
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.course-statistics-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  padding: 36px 20px;
+  border: 1px dashed #cbd8cd;
+  border-radius: 17px;
+  background: #fafbf8;
+  text-align: center;
+}
+
+.course-statistics-empty svg {
+  color: #6d9179;
+}
+
+.course-statistics-empty h3 {
+  margin: 16px 0 6px;
+  font-size: 18px;
+}
+
+.course-statistics-empty p {
+  max-width: 380px;
+  margin: 0;
+  color: var(--cs-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   LOADING SKELETON
+========================================== */
+
+.course-statistics-skeleton {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.cs-skeleton-icon,
+.cs-skeleton-number,
+.cs-skeleton-line {
+  background: linear-gradient(
+    90deg,
+    #edf1ec 25%,
+    #f7f9f5 50%,
+    #edf1ec 75%
+  );
+  background-size: 200% 100%;
+  animation: cs-shimmer 1.5s infinite linear;
+  border-radius: 7px;
+}
+
+.cs-skeleton-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.cs-skeleton-number {
+  width: 70px;
+  height: 37px;
+  margin-top: 16px;
+}
+
+.cs-skeleton-line {
+  width: 85%;
+  height: 12px;
+}
+
+.cs-skeleton-line.short {
+  width: 55%;
+}
+
+@keyframes cs-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ==========================================
+   RTL
+========================================== */
+
+.course-statistics[dir="rtl"] {
+  font-family:
+    "Outfit",
+    "Noto Sans Arabic",
+    "Segoe UI",
+    sans-serif;
+}
+
+.course-statistics[dir="rtl"]
+.course-statistics-heading h2 {
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.course-statistics[dir="rtl"]
+.course-statistics-eyebrow {
+  letter-spacing: 0;
+}
+
+.course-statistics[dir="rtl"]
+.course-statistics-total {
+  align-items: flex-start;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1200px) {
+  .course-statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .course-statistics-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .course-statistics-total,
+  .course-statistics[dir="rtl"]
+  .course-statistics-total {
+    align-items: flex-start;
+  }
+
+  .course-statistics-grid {
+    gap: 10px;
+  }
+
+  .course-statistics-card {
+    min-height: 195px;
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .cs-card-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cs-card-value {
+    font-size: clamp(26px, 6vw, 34px);
+  }
+
+  .cs-card-label {
+    font-size: 12px;
+  }
+
+  .cs-card-note {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .course-statistics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .course-statistics-card {
+    min-height: 175px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-statistics-card,
+  .cs-progress-fill {
+    transition: none;
+  }
+
+  .course-statistics-card:hover {
+    transform: none;
+  }
+
+  .cs-skeleton-icon,
+  .cs-skeleton-number,
+  .cs-skeleton-line {
+    animation: none;
+  }
+}
